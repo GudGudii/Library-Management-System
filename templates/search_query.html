@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <title>User_dashboard</title>
+  <style>
+    .navbar {
+      background-color: aquamarine;
+    }
+    .logout {
+      margin-left: auto;
+      color: black;
+      font-size: larger;
+      text-decoration: none;
+      margin-right: 50px;
+      padding-top: 50px;
+    }
+    .mid {
+      margin-left: 450px;
+      color: brown;
+    }
+  
+    .book-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    
+    .book {
+      width: auto;
+    }
+    .content-container {
+       margin-top: 3.5%;
+    }
+    .card-title {
+    text-align: center;
+    }
+    .category{
+      text-decoration: none;
+      color: darkgoldenrod;
+      font-size: larger;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container-fluid d-flex justify-content-start mt-2">
+      <img src="https://tse1.mm.bing.net/th?id=OIP.qA1GhRqJcblCyKBhqNde8AHaH3&pid=Api&P=0&h=220" alt="Error in Loading" height="50px" width="50px">
+      <a class="navbar-brand" href="/user_dashboard">BookNook</a>
+      <h4 class="mid">{{ username }} Dashboard</h4>
+      <a class="logout" href="/logout">Logout</a>
+    </div>
+    <div class="container justify-content-center mt-3">
+      <div class="row">
+        <div class="col-12">
+          
+          <form class="d-flex" method="POST" action="{{ url_for('search_query') }}">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="search_query">
+            <select class="form-select" name="search_criteria">
+                <option value="author">Search by Author</option>
+                <option value="section">Search by Section</option>
+            </select>
+            <button class="btn btn-outline-success" type="submit">Search</button>
+          </form>
+        
+        
+          
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="container py-2 content-container">
+    <div class="row">
+      <div class="col-3">
+        <h5>CATEGORIES</h5>
+      <ul class="list-group">
+
+      
+        {% for section in sections %}
+          
+          <li class="list-group-item" aria-current="true">
+            <a class="category" href="{{ url_for('category_search', section_id=section.section_id) }}">{{ section.section_name }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+      </div>
+      <div class="col-8">
+        <div class="book-container">
+          
+          {% for book in books %}
+              <div class="book">
+                <!-- <h2>{{ book.book_name }}</h2> -->
+                <a href="/Book_detail/{{ book.book_id }}"><img src="/{{ book.book_image }} " alt="{{ book.book_name }}" width="200px" height="250px">
+              
+                  <br><br>
+                  <form method="POST" action="/user_dashboard/{{ book.book_id }}/request_book">
+                    <button type="submit" class="btn btn-primary">Request Access</button>
+                  </form>
+              </div>
+            {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

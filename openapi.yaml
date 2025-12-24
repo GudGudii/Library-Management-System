@@ -1,0 +1,715 @@
+openapi: 3.0.0
+info:
+  title: LibraryManagementSystem API
+  description: |
+    The LibraryMangementSystem API is a comprehensive server based on the OpenAPI 3.0 specification. It provides a seamless and efficient way to manage categories and products in the GroceryStore. <br>The API is designed to streamline operations related to category and product management. The API allows various HTTP methods and offers a range of functionalities.<br><br> Furthermore, the GroceryStore API includes error handling mechanisms,with well-defined error codes and corresponding messages. This will makes it easy for developers to efficiently troubleshoot and resolve issues when interacting with the APIs.
+    <h2> Category Table Schema  </h2>
+    <hr>
+    <table>
+      <thead>
+        <th>Column Name</th>
+        <th>Column Type</th>
+        <th>Constraints</th>
+      </thead>
+      <tbody>
+      <tr>
+        <td>section_id</td>
+        <td>Integer</td>
+        <td>Primary Key, Auto Increment</td>
+      </tr>
+      <tr>
+        <td>section_name</td>
+        <td>String</td>
+        <td>Unique, Not Null</td>
+      </tr>
+      <tr>
+        <td>section_description</td>
+        <td>String</td>
+        <td>Unique, Not Null</td>
+      </tr>
+    </tbody>
+    </table>
+    <hr>
+    <br>
+
+    <h2> Book Table Schema </h2>
+    <hr>
+    <table>
+      <thead>
+        <th>Column Name</th>
+        <th>Column Type</th>
+        <th>Constraints</th>
+      </thead>
+      <tbody>
+      <tr>
+        <td>book_id</td>
+        <td>Integer</td>
+        <td>Primary Key, Auto Increment</td>
+      </tr>
+      <tr>
+        <td>book_name</td>
+        <td>String</td>
+        <td>Not Null, Unique</td>
+      </tr>
+      <tr>
+        <td>book_content</td>
+        <td>String</td>
+        <td>Not Null</td>
+      </tr>  
+      <tr>
+        <td>book_author</td>
+        <td>String</td>
+        <td>Not Null</td>
+      </tr>        
+      <tr>
+        <td>book_pdf</td>
+        <td>String</td>
+        <td>Not Null</td>
+      </tr>       
+      <tr>
+        <td>issue_date</td>
+        <td>Date</td>
+        <td>Not Null</td>
+      </tr>
+      <tr>
+        <td>return_date</td>
+        <td>Date</td>
+        <td>Not Null</td>
+      </tr>
+      <tr>
+        <td>book_image</td>
+        <td>String</td>
+        <td>Not Null</td>
+      </tr>
+      <tr>
+        <td>section_id</td>
+        <td>Integer</td>
+        <td>Foreign key (section.section_id), Not Null</td>
+      </tr> 
+    </tbody>
+    </table>
+    <hr>
+    <br>
+
+    <h2> Error Codes </h2>
+    <hr>
+    <table>
+      <thead>
+        <th>Resource</th>
+        <th>Error Code</th>
+        <th>Message</th>
+      </thead>
+      <tbody>
+      <tr>
+        <td>User</td>
+        <td>UBE001</td>
+        <td>Username is required</td>
+      </tr>
+      <tr>
+        <td>User</td>
+        <td>UBE002</td>
+        <td>User already exist</td>
+      </tr> 
+      <tr>
+        <td>User</td>
+        <td>UBE003</td>
+        <td>Invalid password. Whitespace are not allowed.</td>
+      </tr> 
+      <tr>
+        <td>User</td>
+        <td>UBE004</td>
+        <td>Role is required</td>
+      </tr>   
+      <tr>
+        <td>User</td>
+        <td>UBE005</td>
+        <td>Invalid role type</td>
+      </tr>         
+      <tr>
+        <td>Section</td>
+        <td>SBE001</td>
+        <td>Section name required </td>
+      </tr>
+      <tr>
+        <td>Section</td>
+        <td>SBE002</td>
+        <td>Section already exist</td>
+      </tr>
+      <tr>
+        <td>Book</td>
+        <td>BBE001</td>
+        <td>Book name required</td>
+      </tr>
+      <tr>
+        <td>Book</td>
+        <td>BBE002</td>
+        <td>Book already exist</td>
+      </tr>
+      <tr>
+        <td>Book</td>
+        <td>BBE003</td>
+        <td>Book content is required</td>
+      </tr>
+      <tr>
+        <td>Book</td>
+        <td>BBE004</td>
+        <td>Book author is required</td>
+      </tr> 
+      <tr>
+        <td>Book</td>
+        <td>BBE005</td>
+        <td>Book image is required</td>
+      </tr>
+      <tr>
+        <td>Book</td>
+        <td>BBE006</td>
+        <td>Book pdf is required</td>
+      </tr>
+      <tr>
+        <td>Book</td>
+        <td>BBE007</td>
+        <td>Issue date is required</td>
+      </tr> 
+      <tr>
+        <td>Book</td>
+        <td>PBE008</td>
+        <td>Return date is required</td>
+      </tr> 
+      <tr>
+        <td>Product</td>
+        <td>PBE009</td>
+        <td>Product Image is required</td>
+      </tr> 
+    </tbody>
+    </table>
+    <hr>
+    
+
+
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000
+paths:
+  /api/user/login:
+    post:
+      summary: User login
+      description: Authenticate user and issue an authentication token (JWT).
+      tags:
+        - User
+      requestBody:
+        description: User credentials for login
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: User's username
+                password:
+                  type: string
+                  format: password
+                  description: User's password
+      responses:
+        '200':
+          description: Authentication successful. Returns the authentication token.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+        '401':
+          description: Authentication failed. Invalid credentials.
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                  error_message:
+                    type: string
+
+  /api/user:
+    post:
+      summary: Create new user
+      description: New user registration with their role
+      tags:
+        - "User"      
+      requestBody:
+        description: User data to create
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                role:
+                  type: string
+                  
+      responses:
+        '201':
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  username:
+                    type: string
+                  role:
+                    type: string
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                  error_message:
+                    type: string
+  /api/section/{section_id}:
+    get:
+      summary: Display all the books in a section
+      description: Operation to read section resource by secton_id
+      tags:
+        - "Section"
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Request Successful
+          content:
+            application/json:
+              schema:
+                title: section
+                type: object
+                properties:
+                  section_id:
+                    type: integer
+                    example: 1
+                  section_name:
+                    type: string
+                    example: Horror
+        '500':
+          description: Internal server error
+        '404':
+          description: Not found
+          
+
+    put:
+      summary: Update an existing section
+      description: Operation to update the category resource.
+      tags:
+        - "Section"
+      security:
+        - bearerAuth: []    
+      parameters:
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                section_name:
+                  type: string
+      responses:
+        '200':
+          description: Successfully updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  section_id:
+                    type: integer
+                    example: 1
+                  section_name:
+                    type: string
+                    example: Horror
+        '500':
+          description: Internal Server Error
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                  error_message:
+                    type: string
+        '401':
+          description: Unauthorized action
+        '403':
+          description: Access denied
+          
+    
+    delete:
+      summary: Delete a section by section_id
+      description: Operation to delete the category resource
+      tags:
+        - "Section"
+      security:
+        - bearerAuth: []    
+      parameters:
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Successfully Deleted
+        '401':
+          description: Unauthorized action
+        '403':
+          description: Access denied          
+        '404':
+          description: Category not found
+        '500':
+          description: Internal Server Error
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                  error_message:
+                    type: string
+
+  /api/section:
+    post:
+      summary: Create a new section
+      description: Operation to add a new section to the section table
+      tags:
+        - "Section"
+      security:
+        - bearerAuth: []        
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                section_name:
+                  type: string
+                section_description :
+                  type : string
+      responses:
+        '201':
+          description: Successfully created
+        '500':
+          description: Internal Server Error
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                  error_message:
+                    type: string
+        '403':
+          description: Access denied                    
+          
+          
+  /api/book/{book_id}:
+    get:
+      summary: Display Book details
+      description: Display product details by product_id
+      tags:
+        - "Book"
+      security:
+        - bearerAuth: []    
+      parameters:
+        - in: path
+          name: book_id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Request Successful
+          content:
+            application/json:
+              schema:
+                title: book
+                type: object
+                properties:
+                  book_id:
+                    type: integer
+                    example: 1
+                  book_name:
+                    type: string
+                    example: Bhagvad Geeta
+                  book_content:
+                    type: string
+                    example: Peace 
+                  issue_date:
+                    type: string
+                    format: date
+                    example: 2020-05-31
+                  return_date:
+                    type: string
+                    format: date
+                    example: 2025-01-30
+                  book_image:
+                    type: string
+                    format: binary
+                    example: mango.jpeg
+                  section_id:
+                    type: integer
+                    example: 1
+                    
+        '500':
+          description: Internal server error
+        '404':
+          description: Book not found
+          
+    put:
+      summary: Update an existing product
+      description: Operation to update the product resource.
+      tags:
+        - "Book"
+      security:
+        - bearerAuth: []    
+      parameters:
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - book_name
+                - book_content
+                - book_author
+                - issue_date
+                - return_date
+                - book_image
+              properties:
+                book_id:
+                  type: integer
+                  example: 1
+                book_name:
+                  type: string
+                  example: Bhagvad Geeta
+                book_content:
+                  type: string
+                  example: Peace 
+                issue_date:
+                  type: string
+                  format: date
+                  example: 2020-05-31
+                return_date:
+                  type: string
+                  format: date
+                  example: 2025-01-30
+                book_image:
+                  type: string
+                  format: binary
+                  example: mango.jpeg
+                section_id:
+                  type: integer
+                  example: 1
+      responses:
+        '200':
+          description: Successfully updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  book_id:
+                    type: integer
+                    example: 1
+                  book_name:
+                    type: string
+                    example: Bhagvad Geeta
+                  book_content:
+                    type: string
+                    example: Peace 
+                  issue_date:
+                    type: string
+                    format: date
+                    example: 2020-05-31
+                  return_date:
+                    type: string
+                    format: date
+                    example: 2025-01-30
+                  book_image:
+                    type: string
+                    format: binary
+                    example: mango.jpeg
+                  
+        '500':
+          description: Internal Server Error
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                  error_message:
+                    type: string
+        '401':
+          description: Unauthorized action
+        '403':
+          description: Access denied          
+    
+    delete:
+      summary: Delete a book by book_id
+      description: Operation to delete the book resource
+      tags:
+        - "Book"
+      security:
+        - bearerAuth: []    
+      parameters:
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Successfully Deleted
+        '401':
+          description: Unauthorized action
+        '403':
+          description: Access denied
+        '404':
+          description: Product not found
+        '500':
+          description: Internal Server Error
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                  error_message:
+                    type: string
+
+  /api/{category_id}/product:
+    post:
+      summary: Add a book 
+      description: Operation to add a new book by taking book_id
+      tags:
+        - "Book"
+      security:
+        - bearerAuth: []    
+      parameters:
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - book_name
+                - book_content
+                - book_author
+                - issue_date
+                - return_date
+                - book_image
+              properties:
+                book_id:
+                  type: integer
+                  example: 1
+                book_name:
+                  type: string
+                  example: Bhagvad Geeta
+                book_content:
+                  type: string
+                  example: Peace 
+                issue_date:
+                  type: string
+                  format: date
+                  example: 2020-05-31
+                return_date:
+                  type: string
+                  format: date
+                  example: 2025-01-30
+                book_image:
+                  type: string
+                  format: binary
+                  example: mango.jpeg
+                section_id:
+                  type: integer
+                  example: 1
+      responses:
+        '201':
+          description: Successfully added
+        '500':
+          description: Internal Server Error
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                  error_message:
+                    type: string
+        '403':
+          description: Access denied
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      
+        

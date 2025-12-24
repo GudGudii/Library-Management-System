@@ -1,0 +1,33 @@
+{% extends "home.html" %}
+{% block title %}
+    <title>signup</title>
+    <style>
+        .container{
+            margin-top: 200px;
+            margin-left: 500px;
+            color:darkgoldenrod;
+            font-size: 50px;
+        }
+    </style>
+{% endblock title%}
+
+{% block body %}
+<div class="container ">
+    <form method="POST" action="/librarian_signup">
+        <div class="mb-3 col-md-5">
+          <label for="exampleInputEmail1" class="form-label">Username</label>
+          <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="username">
+          
+        </div>
+        <div class="mb-3 col-md-5">
+          <label for="exampleInputPassword1" class="form-label">Password</label>
+          <input type="password" class="form-control" id="exampleInputPassword1" name="password">
+        </div>
+        <div class="form-group" style="display: none;">
+          <input type="text" class="form-control" name="role" value="librarian">
+        </div>
+          <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+</div>
+    {% endblock body %}
+

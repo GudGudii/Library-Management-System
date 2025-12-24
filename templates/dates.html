@@ -1,0 +1,48 @@
+<style>
+    body{
+        color: darkgoldenrod;
+        font-size: 50px;
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    }
+    .form-control{
+        color: black;
+        font-size: 50px;
+    }
+    .btn-primary{
+        font-size: 50px;
+        margin-left: 200px;
+        color: darkblue;
+
+    }
+    .container{
+        background-color: blanchedalmond;
+        margin-top: 150px;
+        margin-left: 250px;
+        padding: 50px;
+        margin-right: 350px;
+        border: 2px solid darkgoldenrod; 
+        border-radius: 10px;
+    }
+    .row{
+        padding-top: 50px;
+    }
+</style>
+<body>
+    <div class="container">
+        <div class="row">
+            <form method="post" action="/user_dashboard/{{ book_id }}/request_access" class="mt-4">
+                <div class="mb-3">
+                    <label for="issue_date" class="form-label">Issue Date:</label>
+                    <input type="date" id="issue_date" name="issue_date" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label for="return_date" class="form-label">Return Date:</label>
+                    <input type="date" id="return_date" name="return_date" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+            
+
+        </div>
+    </div>
+</body>
